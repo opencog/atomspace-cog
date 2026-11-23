@@ -41,10 +41,15 @@
 
 #include <opencog/persist/cog-simple/CogSimpleStorage.h>
 
-
 #include <opencog/util/Logger.h>
 
 using namespace opencog;
+
+static const Handle& truf_key(void)
+{
+	static Handle tk(createNode(PREDICATE_NODE, "*-Truthiness-*"));
+	return tk;
+}
 
 class SimpleValueSaveUTest :  public CxxTest::TestSuite
 {
@@ -294,7 +299,7 @@ void SimpleValueSaveUTest::test_load_by_type()
 	af->setValue(key, pvf);
 
 	ValuePtr tf(createFloatValue(std::vector<double>({0.11, 100})));
-	af->setValue(truth_key(), tf);
+	af->setValue(truf_key(), tf);
 
 	// --------------------
 	ValuePtr pvt = createStringValue(
@@ -302,7 +307,7 @@ void SimpleValueSaveUTest::test_load_by_type()
 	at->setValue(key, pvt);
 
 	ValuePtr tt(createFloatValue(std::vector<double>({0.22, 200})));
-	at->setValue(truth_key(), tt);
+	at->setValue(truf_key(), tt);
 
 	// --------------------
 	ValuePtr pvl = createLinkValue(
@@ -310,7 +315,7 @@ void SimpleValueSaveUTest::test_load_by_type()
 	al->setValue(key, pvl);
 
 	ValuePtr tl(createFloatValue(std::vector<double>({0.33, 300})));
-	al->setValue(truth_key(), tl);
+	al->setValue(truf_key(), tl);
 
 	// --------------------
 	ValuePtr pvv = createLinkValue(
@@ -318,7 +323,7 @@ void SimpleValueSaveUTest::test_load_by_type()
 	av->setValue(key, pvv);
 
 	ValuePtr tv(createFloatValue(std::vector<double>({0.44, 400})));
-	av->setValue(truth_key(), tv);
+	av->setValue(truf_key(), tv);
 
 	// --------------------
 	// Save, and close things down.
@@ -367,10 +372,10 @@ void SimpleValueSaveUTest::test_load_by_type()
 	TS_ASSERT(*gal == *al);
 	TS_ASSERT(*gav == *av);
 
-	ValuePtr gtf = gaf->getValue(truth_key());
-	ValuePtr gtt = gat->getValue(truth_key());
-	ValuePtr gtl = gal->getValue(truth_key());
-	ValuePtr gtv = gav->getValue(truth_key());
+	ValuePtr gtf = gaf->getValue(truf_key());
+	ValuePtr gtt = gat->getValue(truf_key());
+	ValuePtr gtl = gal->getValue(truf_key());
+	ValuePtr gtv = gav->getValue(truf_key());
 
 	printf("Wanted: %s\n", tf->to_string().c_str());
 	printf("Got:    %s\n", gtf->to_string().c_str());
@@ -438,9 +443,9 @@ void SimpleValueSaveUTest::test_link_by_type()
 	cf->setValue(key, pvf);
 
 	ValuePtr tf(createFloatValue(std::vector<double>({0.11, 100})));
-	af->setValue(truth_key(), tf);
-	bf->setValue(truth_key(), tf);
-	cf->setValue(truth_key(), tf);
+	af->setValue(truf_key(), tf);
+	bf->setValue(truf_key(), tf);
+	cf->setValue(truf_key(), tf);
 
 	// --------------------
 	ValuePtr pvt = createStringValue(
@@ -450,9 +455,9 @@ void SimpleValueSaveUTest::test_link_by_type()
 	ct->setValue(key, pvt);
 
 	ValuePtr tt(createFloatValue(std::vector<double>({0.22, 200})));
-	at->setValue(truth_key(), tt);
-	bt->setValue(truth_key(), tt);
-	ct->setValue(truth_key(), tt);
+	at->setValue(truf_key(), tt);
+	bt->setValue(truf_key(), tt);
+	ct->setValue(truf_key(), tt);
 
 	// --------------------
 	ValuePtr pvl = createLinkValue(
@@ -462,9 +467,9 @@ void SimpleValueSaveUTest::test_link_by_type()
 	cl->setValue(key, pvl);
 
 	ValuePtr tl(createFloatValue(std::vector<double>({0.33, 300})));
-	al->setValue(truth_key(), tl);
-	bl->setValue(truth_key(), tl);
-	cl->setValue(truth_key(), tl);
+	al->setValue(truf_key(), tl);
+	bl->setValue(truf_key(), tl);
+	cl->setValue(truf_key(), tl);
 
 	// --------------------
 	ValuePtr pvv = createLinkValue(
@@ -474,9 +479,9 @@ void SimpleValueSaveUTest::test_link_by_type()
 	cv->setValue(key, pvv);
 
 	ValuePtr tv(createFloatValue(std::vector<double>({0.44, 400})));
-	av->setValue(truth_key(), tv);
-	bv->setValue(truth_key(), tv);
-	cv->setValue(truth_key(), tv);
+	av->setValue(truf_key(), tv);
+	bv->setValue(truf_key(), tv);
+	cv->setValue(truf_key(), tv);
 
 	// --------------------
 	// Save, and close things down.
@@ -538,30 +543,30 @@ void SimpleValueSaveUTest::test_link_by_type()
 	TS_ASSERT(*gcl == *cl);
 	TS_ASSERT(*gcv == *cv);
 
-	ValuePtr gtf = gaf->getValue(truth_key());
-	ValuePtr gtt = gat->getValue(truth_key());
-	ValuePtr gtl = gal->getValue(truth_key());
-	ValuePtr gtv = gav->getValue(truth_key());
+	ValuePtr gtf = gaf->getValue(truf_key());
+	ValuePtr gtt = gat->getValue(truf_key());
+	ValuePtr gtl = gal->getValue(truf_key());
+	ValuePtr gtv = gav->getValue(truf_key());
 
 	TS_ASSERT(gtf == nullptr);
 	TS_ASSERT(gtt == nullptr);
 	TS_ASSERT(gtl == nullptr);
 	TS_ASSERT(gtv == nullptr);
 
-	gtf = gbf->getValue(truth_key());
-	gtt = gbt->getValue(truth_key());
-	gtl = gbl->getValue(truth_key());
-	gtv = gbv->getValue(truth_key());
+	gtf = gbf->getValue(truf_key());
+	gtt = gbt->getValue(truf_key());
+	gtl = gbl->getValue(truf_key());
+	gtv = gbv->getValue(truf_key());
 
 	TS_ASSERT(gtf == nullptr);
 	TS_ASSERT(gtt == nullptr);
 	TS_ASSERT(gtl == nullptr);
 	TS_ASSERT(gtv == nullptr);
 
-	gtf = gcf->getValue(truth_key());
-	gtt = gct->getValue(truth_key());
-	gtl = gcl->getValue(truth_key());
-	gtv = gcv->getValue(truth_key());
+	gtf = gcf->getValue(truf_key());
+	gtt = gct->getValue(truf_key());
+	gtl = gcl->getValue(truf_key());
+	gtv = gcv->getValue(truf_key());
 
 	TS_ASSERT(*gtf == *tf);
 	TS_ASSERT(*gtt == *tt);
@@ -659,9 +664,9 @@ void SimpleValueSaveUTest::test_link_by_type_quoted()
 	cf->setValue(key, pvf);
 
 	ValuePtr tf(createFloatValue(std::vector<double>({0.11, 100})));
-	af->setValue(truth_key(), tf);
-	bf->setValue(truth_key(), tf);
-	cf->setValue(truth_key(), tf);
+	af->setValue(truf_key(), tf);
+	bf->setValue(truf_key(), tf);
+	cf->setValue(truf_key(), tf);
 
 	// --------------------
 	ValuePtr pvt = createStringValue(
@@ -671,9 +676,9 @@ void SimpleValueSaveUTest::test_link_by_type_quoted()
 	ct->setValue(key, pvt);
 
 	ValuePtr tt(createFloatValue(std::vector<double>({0.22, 200})));
-	at->setValue(truth_key(), tt);
-	bt->setValue(truth_key(), tt);
-	ct->setValue(truth_key(), tt);
+	at->setValue(truf_key(), tt);
+	bt->setValue(truf_key(), tt);
+	ct->setValue(truf_key(), tt);
 
 	// --------------------
 	ValuePtr pvl = createLinkValue(
@@ -683,9 +688,9 @@ void SimpleValueSaveUTest::test_link_by_type_quoted()
 	cl->setValue(key, pvl);
 
 	ValuePtr tl(createFloatValue(std::vector<double>({0.33, 300})));
-	al->setValue(truth_key(), tl);
-	bl->setValue(truth_key(), tl);
-	cl->setValue(truth_key(), tl);
+	al->setValue(truf_key(), tl);
+	bl->setValue(truf_key(), tl);
+	cl->setValue(truf_key(), tl);
 
 	// --------------------
 	ValuePtr pvv = createLinkValue(
@@ -695,9 +700,9 @@ void SimpleValueSaveUTest::test_link_by_type_quoted()
 	cv->setValue(key, pvv);
 
 	ValuePtr tv(createFloatValue(std::vector<double>({0.44, 400})));
-	av->setValue(truth_key(), tv);
-	bv->setValue(truth_key(), tv);
-	cv->setValue(truth_key(), tv);
+	av->setValue(truf_key(), tv);
+	bv->setValue(truf_key(), tv);
+	cv->setValue(truf_key(), tv);
 
 	// --------------------
 	// Save, and close things down.
@@ -756,30 +761,30 @@ void SimpleValueSaveUTest::test_link_by_type_quoted()
 	TS_ASSERT(*gcl == *cl);
 	TS_ASSERT(*gcv == *cv);
 
-	ValuePtr gtf = gaf->getValue(truth_key());
-	ValuePtr gtt = gat->getValue(truth_key());
-	ValuePtr gtl = gal->getValue(truth_key());
-	ValuePtr gtv = gav->getValue(truth_key());
+	ValuePtr gtf = gaf->getValue(truf_key());
+	ValuePtr gtt = gat->getValue(truf_key());
+	ValuePtr gtl = gal->getValue(truf_key());
+	ValuePtr gtv = gav->getValue(truf_key());
 
 	TS_ASSERT(gtf == nullptr);
 	TS_ASSERT(gtt == nullptr);
 	TS_ASSERT(gtl == nullptr);
 	TS_ASSERT(gtv == nullptr);
 
-	gtf = gbf->getValue(truth_key());
-	gtt = gbt->getValue(truth_key());
-	gtl = gbl->getValue(truth_key());
-	gtv = gbv->getValue(truth_key());
+	gtf = gbf->getValue(truf_key());
+	gtt = gbt->getValue(truf_key());
+	gtl = gbl->getValue(truf_key());
+	gtv = gbv->getValue(truf_key());
 
 	TS_ASSERT(gtf == nullptr);
 	TS_ASSERT(gtt == nullptr);
 	TS_ASSERT(gtl == nullptr);
 	TS_ASSERT(gtv == nullptr);
 
-	gtf = gcf->getValue(truth_key());
-	gtt = gct->getValue(truth_key());
-	gtl = gcl->getValue(truth_key());
-	gtv = gcv->getValue(truth_key());
+	gtf = gcf->getValue(truf_key());
+	gtt = gct->getValue(truf_key());
+	gtl = gcl->getValue(truf_key());
+	gtv = gcv->getValue(truf_key());
 
 	printf("Expecting %s\n", tf->to_string().c_str());
 	printf("Got %s\n", gtf->to_string().c_str());
@@ -877,9 +882,9 @@ void SimpleValueSaveUTest::test_incoming()
 	cf->setValue(key, pvf);
 
 	ValuePtr tf(createFloatValue(std::vector<double>({0.11, 100})));
-	af->setValue(truth_key(), tf);
-	bf->setValue(truth_key(), tf);
-	cf->setValue(truth_key(), tf);
+	af->setValue(truf_key(), tf);
+	bf->setValue(truf_key(), tf);
+	cf->setValue(truf_key(), tf);
 
 	// --------------------
 	ValuePtr pvt = createStringValue(
@@ -889,9 +894,9 @@ void SimpleValueSaveUTest::test_incoming()
 	ct->setValue(key, pvt);
 
 	ValuePtr tt(createFloatValue(std::vector<double>({0.22, 200})));
-	at->setValue(truth_key(), tt);
-	bt->setValue(truth_key(), tt);
-	ct->setValue(truth_key(), tt);
+	at->setValue(truf_key(), tt);
+	bt->setValue(truf_key(), tt);
+	ct->setValue(truf_key(), tt);
 
 	// --------------------
 	ValuePtr pvl = createLinkValue(
@@ -901,9 +906,9 @@ void SimpleValueSaveUTest::test_incoming()
 	cl->setValue(key, pvl);
 
 	ValuePtr tl(createFloatValue(std::vector<double>({0.33, 300})));
-	al->setValue(truth_key(), tl);
-	bl->setValue(truth_key(), tl);
-	cl->setValue(truth_key(), tl);
+	al->setValue(truf_key(), tl);
+	bl->setValue(truf_key(), tl);
+	cl->setValue(truf_key(), tl);
 
 	// --------------------
 	ValuePtr pvv = createLinkValue(
@@ -913,9 +918,9 @@ void SimpleValueSaveUTest::test_incoming()
 	cv->setValue(key, pvv);
 
 	ValuePtr tv(createFloatValue(std::vector<double>({0.44, 400})));
-	av->setValue(truth_key(), tv);
-	bv->setValue(truth_key(), tv);
-	cv->setValue(truth_key(), tv);
+	av->setValue(truf_key(), tv);
+	bv->setValue(truf_key(), tv);
+	cv->setValue(truf_key(), tv);
 
 	// --------------------
 	// Save, and close things down.
@@ -974,30 +979,30 @@ void SimpleValueSaveUTest::test_incoming()
 	TS_ASSERT(*gcl == *cl);
 	TS_ASSERT(*gcv == *cv);
 
-	ValuePtr gtf = gaf->getValue(truth_key());
-	ValuePtr gtt = gat->getValue(truth_key());
-	ValuePtr gtl = gal->getValue(truth_key());
-	ValuePtr gtv = gav->getValue(truth_key());
+	ValuePtr gtf = gaf->getValue(truf_key());
+	ValuePtr gtt = gat->getValue(truf_key());
+	ValuePtr gtl = gal->getValue(truf_key());
+	ValuePtr gtv = gav->getValue(truf_key());
 
 	TS_ASSERT(gtf == nullptr);
 	TS_ASSERT(gtt == nullptr);
 	TS_ASSERT(gtl == nullptr);
 	TS_ASSERT(gtv == nullptr);
 
-	gtf = gbf->getValue(truth_key());
-	gtt = gbt->getValue(truth_key());
-	gtl = gbl->getValue(truth_key());
-	gtv = gbv->getValue(truth_key());
+	gtf = gbf->getValue(truf_key());
+	gtt = gbt->getValue(truf_key());
+	gtl = gbl->getValue(truf_key());
+	gtv = gbv->getValue(truf_key());
 
 	TS_ASSERT(gtf == nullptr);
 	TS_ASSERT(gtt == nullptr);
 	TS_ASSERT(gtl == nullptr);
 	TS_ASSERT(gtv == nullptr);
 
-	gtf = gcf->getValue(truth_key());
-	gtt = gct->getValue(truth_key());
-	gtl = gcl->getValue(truth_key());
-	gtv = gcv->getValue(truth_key());
+	gtf = gcf->getValue(truf_key());
+	gtt = gct->getValue(truf_key());
+	gtl = gcl->getValue(truf_key());
+	gtv = gcv->getValue(truf_key());
 
 	TS_ASSERT(*gtf == *tf);
 	TS_ASSERT(*gtt == *tt);
