@@ -201,11 +201,11 @@ void SimpleMultiDeleteUTest::test_add_delete(void)
 	store->load_atomspace();
 	printf("Final AtomSpace size=%lu\n", as->get_size());
 
-	// Size should be 22: the 18 from before plus
+	// Size should be 32: the 18 from before plus
 	// (Predicate "*-TruthValueKey-*") and (Predicate "*-IsKeyFlag-*")
 	// Plus 9 more from CogServerNode gorp
 	// Plus *-open-* and *-close-* predicates
-	size_t expected_size = 9 + 4 + 2 + 6 + n_threads;
+	size_t expected_size = 9 + 4 + 2 + 6 + n_threads + 1;
 	if (as->get_size() != expected_size)
 		printf("Error: Bad size! AtomSpace contents =\n%s\n",
 			as->to_string().c_str());

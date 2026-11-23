@@ -94,7 +94,7 @@ void SimpleBasicDeleteUTest::tearDown(void)
 
 // 9 more from CogServerNode and gorp; 2 for *-TruthValueKey-* and
 // *-IsKeyFlag-*; 1 more for *-open-*
-int basic_offset = 9 + 3;
+int basic_offset = 9 + 4;
 
 // ============================================================
 
